@@ -1,0 +1,155 @@
+/* Improved Comic-style striped background with subtle 3D layers */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Neue', cursive;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffe8e8;
+
+  /* Multiple layered repeating gradients for depth */
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      #ffe8e8,
+      #ffe8e8 20px,
+      #ffbdbd 20px,
+      #ffbdbd 40px
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.25),
+      rgba(255, 255, 255, 0.25) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+
+  /* subtle 3D perspective effect */
+  perspective: 800px;
+}
+
+/* Main container with comic style box + 3D shadow and floating */
+.container {
+  text-align: center;
+  background-color: #fff5f5;
+  padding: 30px;
+  border-radius: 20px;
+  border: 5px solid #000;
+  box-shadow:
+    8px 8px 0 #000,
+    12px 12px 15px rgba(0, 0, 0, 0.3);
+  
+  /* 3D slight tilt and floating animation */
+  transform-style: preserve-3d;
+  animation: float3D 3s ease-in-out infinite;
+  max-width: 600px;
+}
+
+/* Floating 3D animation */
+@keyframes float3D {
+  0%, 100% {
+    transform: rotateX(3deg) rotateY(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotateX(-3deg) rotateY(3deg) translateY(-10px);
+  }
+}
+
+/* Title with comic style + text shadow for 3D depth */
+.animated-text {
+  font-size: 32px;
+  color: #ff4b5c;
+  text-shadow:
+    2px 2px 0 #000,
+    4px 4px 5px rgba(0, 0, 0, 0.4);
+  margin-bottom: 20px;
+}
+
+/* Textarea input with inset shadow for depth */
+textarea {
+  width: 80%;
+  height: 100px;
+  padding: 15px;
+  font-size: 16px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: 3px solid #000;
+  resize: none;
+  background-color: #fff0f0;
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+textarea:focus {
+  outline: none;
+  box-shadow: inset 4px 4px 12px rgba(255, 75, 92, 0.7);
+}
+
+/* Button styling with 3D shadow and press effect */
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #ff4b5c;
+  color: white;
+  border: 3px solid #000;
+  cursor: pointer;
+  border-radius: 10px;
+  box-shadow:
+    4px 4px 0 #000,
+    0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.15s ease;
+}
+
+button:hover {
+  background-color: #ff6e7f;
+  transform: scale(1.05) translateZ(10px);
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+/* Comic speech bubble for result with 3D shadow */
+.speech-bubble {
+  position: relative;
+  background: #f9efef;
+  border: 3px solid #884145;
+  border-radius: 20px;
+  padding: 20px;
+  font-size: 18px;
+  margin-top: 20px;
+  width: 75%;
+  margin-left: auto;
+  margin-right: auto;
+  display: none;
+  color: rgba(0, 0, 0, 0.037);
+  font-weight: bold;
+  box-shadow: 
+    6pz 6cqmax 0 #e2c8c8,
+    6px 6px 15px rgba(54, 53, 53, 0.2);
+  transition: all 0.3s ease;
+}
+
+.speech-bubble::after {
+  content: \"\";
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  margin-left: -12px;
+  width: 0;
+  height: 0;
+  border: 12px solid transparent;
+  border-top: 12px solid #fff;
+  border-bottom: 0;
+  border-left: 12px solid #000;
+  border-right: 12px solid #000;
+}
+
+
+
+
+
